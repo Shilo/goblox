@@ -1,7 +1,65 @@
-[gd_scene load_steps=2 format=3 uid="uid://bqi0rufwtb2t4"]
+[gd_scene format=3 uid="uid://bqi0rufwtb2t4"]
 
-[ext_resource type="PackedScene" path="res://scenes/goblox_root.tscn" id="1_root"]
+[ext_resource type="PackedScene" uid="uid://c40bkfkttd3om" path="res://scenes/goblox_root.tscn" id="1_root"]
+[ext_resource type="PackedScene" uid="uid://du4yq7np3yth0" path="res://scenes/npc/goblox_npc.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" path="res://scenes/parts/goblox_part_2d.tscn" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://hhr1p16rtia6" path="res://scripts/goblox_npc.gd" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://bnb7bg2j5wcb8" path="res://scripts/goblox_part_2d.gd" id="4_1bvp3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_npc"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_part"]
+size = Vector2(96, 64)
 
 [node name="Main" type="Node2D" unique_id=1467738873]
 
-[node name="GobloxRoot" parent="." instance=ExtResource("1_root")]
+[node name="GobloxRoot" parent="." unique_id=441492836 instance=ExtResource("1_root")]
+
+[node name="GobloxNPC" parent="GobloxRoot/Workspace/NPCs" parent_id_path=PackedInt32Array(441492836, 1936440751) index="0" unique_id=799495445 instance=ExtResource("2_h2yge")]
+
+[node name="@CharacterBody2D@29206" type="CharacterBody2D" parent="GobloxRoot/Workspace/NPCs" parent_id_path=PackedInt32Array(441492836, 1936440751) index="1" unique_id=143591164 instance=ExtResource("2_h2yge")]
+script = ExtResource("3_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GobloxRoot/Workspace/NPCs/@CharacterBody2D@29206" unique_id=569320827]
+shape = SubResource("CircleShape2D_npc")
+
+[node name="Visual" type="Polygon2D" parent="GobloxRoot/Workspace/NPCs/@CharacterBody2D@29206" unique_id=1020267306]
+color = Color(0.9, 0.24, 0.24, 1)
+polygon = PackedVector2Array(0, -22, 17, 14, 0, 7, -17, 14)
+
+[node name="NameLabel" type="Label" parent="GobloxRoot/Workspace/NPCs/@CharacterBody2D@29206" unique_id=1998917693]
+offset_left = -64.0
+offset_top = -58.0
+offset_right = 64.0
+offset_bottom = -18.0
+text = "NPC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EditorPlacedPart2" parent="GobloxRoot/Workspace/Parts" parent_id_path=PackedInt32Array(441492836, 641279465) index="0" unique_id=1185045402 instance=ExtResource("3_1bvp3")]
+position = Vector2(0, 320)
+part_id = "editor_placed"
+part_size = Vector2(360, 36)
+part_color = Color(0.42, 0.48, 0.56, 1)
+
+[node name="GobloxPart2D" type="StaticBody2D" parent="GobloxRoot/Workspace/Parts" parent_id_path=PackedInt32Array(441492836, 641279465) index="1" unique_id=2057255346 instance=ExtResource("3_1bvp3")]
+script = ExtResource("4_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GobloxRoot/Workspace/Parts/GobloxPart2D" unique_id=1242880980]
+shape = SubResource("RectangleShape2D_part")
+
+[node name="Visual" type="Polygon2D" parent="GobloxRoot/Workspace/Parts/GobloxPart2D" unique_id=1440197126]
+color = Color(0.94, 0.86, 0.22, 1)
+polygon = PackedVector2Array(-48, -32, 48, -32, 48, 32, -48, 32)
+
+[node name="Label" type="Label" parent="GobloxRoot/Workspace/Parts/GobloxPart2D" unique_id=964197311]
+offset_left = -48.0
+offset_top = -66.0
+offset_right = 48.0
+offset_bottom = -34.0
+text = "part_0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[editable path="GobloxRoot"]

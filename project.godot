@@ -29,6 +29,10 @@ run/main_scene="uid://bqi0rufwtb2t4"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+RunInstanceGrid="*uid://bgnav2c68uw4q"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/goblox/plugin.cfg")

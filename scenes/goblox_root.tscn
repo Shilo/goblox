@@ -1,60 +1,51 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://c40bkfkttd3om"]
 
-[ext_resource type="Script" path="res://scripts/goblox_root.gd" id="1_root"]
-[ext_resource type="Script" path="res://scripts/goblox_network_service.gd" id="2_network"]
-[ext_resource type="Script" path="res://scripts/goblox_movement_relay.gd" id="3_relay"]
-[ext_resource type="Script" path="res://scripts/goblox_workspace.gd" id="4_workspace"]
-[ext_resource type="Script" path="res://scripts/goblox_spawn_service.gd" id="5_spawn"]
-[ext_resource type="PackedScene" path="res://scenes/parts/goblox_part_2d.tscn" id="6_part"]
+[ext_resource type="Script" uid="uid://dlsvcajl0g7sp" path="res://scripts/goblox_root.gd" id="1_root"]
+[ext_resource type="Script" uid="uid://dklnv0jnc5jt3" path="res://scripts/goblox_network_service.gd" id="2_network"]
+[ext_resource type="Script" uid="uid://b17441q40v5wn" path="res://scripts/goblox_movement_relay.gd" id="3_relay"]
+[ext_resource type="Script" uid="uid://bgfgb10ks8pk6" path="res://scripts/goblox_workspace.gd" id="4_workspace"]
+[ext_resource type="Script" uid="uid://cw65esr84ff5x" path="res://scripts/goblox_spawn_service.gd" id="5_spawn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/demo_ui.tscn" id="7_ui"]
 
-[node name="GobloxRoot" type="Node2D"]
+[node name="GobloxRoot" type="Node2D" unique_id=752292180]
 script = ExtResource("1_root")
 
-[node name="NetworkService" type="Node" parent="."]
+[node name="NetworkService" type="Node" parent="." unique_id=440953809]
 script = ExtResource("2_network")
 
-[node name="MovementRelay" type="Node" parent="NetworkService"]
+[node name="MovementRelay" type="Node" parent="NetworkService" unique_id=894928382]
 script = ExtResource("3_relay")
 
-[node name="Players" type="Node" parent="."]
+[node name="Players" type="Node" parent="." unique_id=1209050728]
 
-[node name="Workspace" type="Node2D" parent="."]
+[node name="Workspace" type="Node2D" parent="." unique_id=1680394866]
 script = ExtResource("4_workspace")
 
-[node name="Characters" type="Node2D" parent="Workspace"]
+[node name="Characters" type="Node2D" parent="Workspace" unique_id=252246621]
 
-[node name="NPCs" type="Node2D" parent="Workspace"]
+[node name="NPCs" type="Node2D" parent="Workspace" unique_id=1936440751]
 
-[node name="Parts" type="Node2D" parent="Workspace"]
+[node name="Parts" type="Node2D" parent="Workspace" unique_id=641279465]
 
-[node name="EditorPlacedPart" parent="Workspace/Parts" instance=ExtResource("6_part")]
-position = Vector2(0, 320)
-part_id = "editor_placed"
-part_size = Vector2(360, 36)
-part_color = Color(0.42, 0.48, 0.56, 1)
+[node name="ReplicatedStorage" type="Node" parent="." unique_id=385255094]
 
-[node name="ReplicatedStorage" type="Node" parent="."]
+[node name="ServerStorage" type="Node" parent="." unique_id=177442555]
 
-[node name="ServerStorage" type="Node" parent="."]
+[node name="ServerScriptService" type="Node" parent="." unique_id=1761176493]
 
-[node name="ServerScriptService" type="Node" parent="."]
+[node name="StarterPlayer" type="Node" parent="." unique_id=1341435707]
 
-[node name="StarterPlayer" type="Node" parent="."]
-
-[node name="Spawners" type="Node" parent="."]
+[node name="Spawners" type="Node" parent="." unique_id=748440401]
 script = ExtResource("5_spawn")
 
-[node name="PlayerSpawner" type="MultiplayerSpawner" parent="Spawners"]
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="Spawners" unique_id=2023177209]
 
-[node name="NPCSpawner" type="MultiplayerSpawner" parent="Spawners"]
+[node name="NPCSpawner" type="MultiplayerSpawner" parent="Spawners" unique_id=105411412]
 
-[node name="PartSpawner" type="MultiplayerSpawner" parent="Spawners"]
+[node name="PartSpawner" type="MultiplayerSpawner" parent="Spawners" unique_id=637332718]
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=923163146]
 position = Vector2(0, 80)
-enabled = true
 zoom = Vector2(0.85, 0.85)
 
-[node name="DemoUI" parent="." instance=ExtResource("7_ui")]
-
+[node name="DemoUI" parent="." unique_id=388522301 instance=ExtResource("7_ui")]
