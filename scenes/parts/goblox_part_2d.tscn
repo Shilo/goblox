@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/goblox_part_2d.gd" id="1_part"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_part"]
+size = Vector2(96, 64)
+
+[node name="GobloxPart2D" type="StaticBody2D"]
+script = ExtResource("1_part")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_part")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.94, 0.86, 0.22, 1)
+polygon = PackedVector2Array(-48, -32, 48, -32, 48, 32, -48, 32)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -48.0
+offset_top = -66.0
+offset_right = 48.0
+offset_bottom = -34.0
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "part_0"
+

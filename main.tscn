@@ -1,3 +1,7 @@
-[gd_scene format=3 uid="uid://bqi0rufwtb2t4"]
+[gd_scene load_steps=2 format=3 uid="uid://bqi0rufwtb2t4"]
+
+[ext_resource type="PackedScene" path="res://scenes/goblox_root.tscn" id="1_root"]
 
 [node name="Main" type="Node2D" unique_id=1467738873]
+
+[node name="GobloxRoot" parent="." instance=ExtResource("1_root")]

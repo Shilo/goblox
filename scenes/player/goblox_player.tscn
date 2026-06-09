@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/goblox_player.gd" id="1_player"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 18.0
+
+[node name="GobloxPlayer" type="CharacterBody2D"]
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.2, 0.55, 1, 1)
+polygon = PackedVector2Array(0, -24, 18, 16, 0, 8, -18, 16)
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -64.0
+offset_top = -62.0
+offset_right = 64.0
+offset_bottom = -18.0
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Player"
+

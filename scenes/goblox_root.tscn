@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/goblox_root.gd" id="1_root"]
+[ext_resource type="Script" path="res://scripts/goblox_network_service.gd" id="2_network"]
+[ext_resource type="Script" path="res://scripts/goblox_movement_relay.gd" id="3_relay"]
+[ext_resource type="Script" path="res://scripts/goblox_workspace.gd" id="4_workspace"]
+[ext_resource type="Script" path="res://scripts/goblox_spawn_service.gd" id="5_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/parts/goblox_part_2d.tscn" id="6_part"]
+[ext_resource type="PackedScene" path="res://scenes/ui/demo_ui.tscn" id="7_ui"]
+
+[node name="GobloxRoot" type="Node2D"]
+script = ExtResource("1_root")
+
+[node name="NetworkService" type="Node" parent="."]
+script = ExtResource("2_network")
+
+[node name="MovementRelay" type="Node" parent="NetworkService"]
+script = ExtResource("3_relay")
+
+[node name="Players" type="Node" parent="."]
+
+[node name="Workspace" type="Node2D" parent="."]
+script = ExtResource("4_workspace")
+
+[node name="Characters" type="Node2D" parent="Workspace"]
+
+[node name="NPCs" type="Node2D" parent="Workspace"]
+
+[node name="Parts" type="Node2D" parent="Workspace"]
+
+[node name="EditorPlacedPart" parent="Workspace/Parts" instance=ExtResource("6_part")]
+position = Vector2(0, 320)
+part_id = "editor_placed"
+part_size = Vector2(360, 36)
+part_color = Color(0.42, 0.48, 0.56, 1)
+
+[node name="ReplicatedStorage" type="Node" parent="."]
+
+[node name="ServerStorage" type="Node" parent="."]
+
+[node name="ServerScriptService" type="Node" parent="."]
+
+[node name="StarterPlayer" type="Node" parent="."]
+
+[node name="Spawners" type="Node" parent="."]
+script = ExtResource("5_spawn")
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="Spawners"]
+
+[node name="NPCSpawner" type="MultiplayerSpawner" parent="Spawners"]
+
+[node name="PartSpawner" type="MultiplayerSpawner" parent="Spawners"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 80)
+enabled = true
+zoom = Vector2(0.85, 0.85)
+
+[node name="DemoUI" parent="." instance=ExtResource("7_ui")]
+
