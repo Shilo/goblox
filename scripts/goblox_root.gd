@@ -92,11 +92,13 @@ func _on_join_localhost_pressed() -> void:
 
 
 func _on_server_started(_port: int) -> void:
+	_spawn_service.convert_baked_npcs_to_server_spawns()
 	_status_message = "Server ready. Start client windows and join localhost."
 	_update_ui()
 
 
 func _on_client_started(_host: String, _port: int) -> void:
+	_spawn_service.remove_baked_npc_templates()
 	_update_ui()
 
 

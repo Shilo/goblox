@@ -12,6 +12,7 @@ var _parts: Node2D
 var _player_spawner: MultiplayerSpawner
 var _npc_spawner: MultiplayerSpawner
 var _part_spawner: MultiplayerSpawner
+var _converted_baked_npcs := false
 
 
 func _ready() -> void:
@@ -55,6 +56,31 @@ func spawn_npc(position: Vector2, npc_id: String, kind: String = "demo_orbit"):
 	return node
 
 
+func convert_baked_npcs_to_server_spawns() -> void:
+	_ensure_configured()
+	if _converted_baked_npcs or _npcs == null or _npc_spawner == null:
+		return
+
+	var payloads := _collect_baked_npc_payloads()
+	_remove_baked_npc_templates()
+	_converted_baked_npcs = true
+
+	if not multiplayer.is_server():
+		return
+
+	for payload in payloads:
+		_npc_spawner.spawn(payload)
+
+
+func remove_baked_npc_templates() -> void:
+	_ensure_configured()
+	if _converted_baked_npcs:
+		return
+
+	_remove_baked_npc_templates()
+	_converted_baked_npcs = true
+
+
 func spawn_part(
 		position: Vector2,
 		part_id: String,
@@ -92,7 +118,15 @@ func apply_world_snapshot(snapshot: Dictionary) -> bool:
 
 
 func get_characters_container() -> Node2D:
+	_ensure_configured()
 	return _characters
+
+
+func _ensure_configured() -> void:
+	if _characters != null and _npcs != null and _parts != null:
+		return
+
+	_configure_spawners()
 
 
 func _configure_spawners() -> void:
@@ -151,6 +185,44 @@ func _collect_snapshots(container: Node) -> Array[Dictionary]:
 			snapshots.append(child.create_snapshot())
 
 	return snapshots
+
+
+func _collect_baked_npc_payloads() -> Array[Dictionary]:
+	var payloads: Array[Dictionary] = []
+	var used_ids: Dictionary = {}
+	var index := 1
+
+	for child in _npcs.get_children():
+		if not child.has_method("is_baked_scene_authority_template"):
+			continue
+
+		if not child.is_baked_scene_authority_template():
+			continue
+
+		var fallback_id := _make_baked_npc_id(child.name, index)
+		var payload: Dictionary = child.create_server_spawn_payload(fallback_id)
+		var npc_id := str(payload.get("npc_id", fallback_id))
+		if used_ids.has(npc_id):
+			npc_id = "%s_%s" % [npc_id, index]
+			payload["npc_id"] = npc_id
+
+		used_ids[npc_id] = true
+		payloads.append(payload)
+		index += 1
+
+	return payloads
+
+
+func _remove_baked_npc_templates() -> void:
+	if _npcs == null:
+		return
+
+	for child in _npcs.get_children():
+		if not child.has_method("is_baked_scene_authority_template"):
+			continue
+
+		if child.is_baked_scene_authority_template():
+			child.queue_free()
 
 
 func _apply_player_snapshots(snapshots: Array) -> bool:
@@ -213,3 +285,11 @@ func _player_color(peer_id: int) -> Color:
 		Color(0.96, 0.78, 0.24, 1.0),
 	]
 	return palette[abs(peer_id) % palette.size()]
+
+
+func _make_baked_npc_id(node_name: String, index: int) -> String:
+	var id_source := node_name.strip_edges().to_snake_case()
+	if id_source.is_empty():
+		id_source = "npc"
+
+	return "baked_%s_%s" % [id_source, index]

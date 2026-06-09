@@ -60,20 +60,25 @@ func apply_snapshot(snapshot: Dictionary) -> void:
 
 
 func _ensure_synchronizer() -> void:
-	var synchronizer := get_node_or_null("Synchronizer") as MultiplayerSynchronizer
-	if synchronizer == null:
-		synchronizer = MultiplayerSynchronizer.new()
-		synchronizer.name = "Synchronizer"
-		add_child(synchronizer)
-
 	var config := SceneReplicationConfig.new()
 	_add_sync_property(config, ^".:global_position", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 	_add_sync_property(config, ^".:rotation", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 	_add_sync_property(config, ^".:part_size", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 	_add_sync_property(config, ^".:part_color", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 	_add_sync_property(config, ^".:anchored", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
+
+	var synchronizer := get_node_or_null("Synchronizer") as MultiplayerSynchronizer
+	var should_add := false
+	if synchronizer == null:
+		synchronizer = MultiplayerSynchronizer.new()
+		synchronizer.name = "Synchronizer"
+		should_add = true
+
 	synchronizer.root_path = NodePath("..")
 	synchronizer.replication_config = config
+
+	if should_add:
+		add_child(synchronizer)
 
 
 func _add_sync_property(

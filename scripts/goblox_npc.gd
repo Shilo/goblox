@@ -13,6 +13,7 @@ const Constants := preload("res://scripts/goblox_constants.gd")
 
 var _origin := Vector2.ZERO
 var _phase := 0.0
+var _server_spawned := false
 
 @onready var _visual := $Visual as Polygon2D
 @onready var _name_label := $NameLabel as Label
@@ -37,8 +38,31 @@ func configure(data: Dictionary) -> void:
 	global_position = data.get("position", global_position) as Vector2
 	_origin = global_position
 	npc_color = data.get("color", npc_color) as Color
+	patrol_radius = float(data.get("patrol_radius", patrol_radius))
+	move_speed = float(data.get("move_speed", move_speed))
+	_server_spawned = bool(data.get("server_spawned", true))
 	set_multiplayer_authority(Constants.SERVER_PEER_ID, true)
 	_apply_visuals()
+
+
+func is_baked_scene_authority_template() -> bool:
+	return not _server_spawned
+
+
+func create_server_spawn_payload(fallback_id: String) -> Dictionary:
+	var resolved_id := npc_id
+	if resolved_id.is_empty() or resolved_id == "npc_0":
+		resolved_id = fallback_id
+
+	return {
+		"npc_id": resolved_id,
+		"kind": kind,
+		"position": _origin,
+		"color": npc_color,
+		"patrol_radius": patrol_radius,
+		"move_speed": move_speed,
+		"server_spawned": true,
+	}
 
 
 func create_snapshot() -> Dictionary:
@@ -51,6 +75,9 @@ func create_snapshot() -> Dictionary:
 		"facing_direction": facing_direction,
 		"movement_state": movement_state,
 		"color": npc_color,
+		"patrol_radius": patrol_radius,
+		"move_speed": move_speed,
+		"server_spawned": _server_spawned,
 	}
 
 
@@ -60,6 +87,8 @@ func apply_snapshot(snapshot: Dictionary) -> void:
 	facing_direction = snapshot.get("facing_direction", facing_direction) as Vector2
 	movement_state = str(snapshot.get("movement_state", movement_state))
 	npc_color = snapshot.get("color", npc_color) as Color
+	patrol_radius = float(snapshot.get("patrol_radius", patrol_radius))
+	move_speed = float(snapshot.get("move_speed", move_speed))
 	_apply_visuals()
 
 
@@ -80,19 +109,24 @@ func _process_server_motion(delta: float) -> void:
 
 
 func _ensure_synchronizer() -> void:
-	var synchronizer := get_node_or_null("Synchronizer") as MultiplayerSynchronizer
-	if synchronizer == null:
-		synchronizer = MultiplayerSynchronizer.new()
-		synchronizer.name = "Synchronizer"
-		add_child(synchronizer)
-
 	var config := SceneReplicationConfig.new()
 	_add_sync_property(config, ^".:global_position", SceneReplicationConfig.REPLICATION_MODE_ALWAYS)
 	_add_sync_property(config, ^".:velocity", SceneReplicationConfig.REPLICATION_MODE_ALWAYS)
 	_add_sync_property(config, ^".:facing_direction", SceneReplicationConfig.REPLICATION_MODE_ALWAYS)
 	_add_sync_property(config, ^".:movement_state", SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
+
+	var synchronizer := get_node_or_null("Synchronizer") as MultiplayerSynchronizer
+	var should_add := false
+	if synchronizer == null:
+		synchronizer = MultiplayerSynchronizer.new()
+		synchronizer.name = "Synchronizer"
+		should_add = true
+
 	synchronizer.root_path = NodePath("..")
 	synchronizer.replication_config = config
+
+	if should_add:
+		add_child(synchronizer)
 
 
 func _add_sync_property(
