@@ -5,6 +5,8 @@
 Validated with Godot `4.6.3.stable.official.7d41c59c4`:
 
 - `res://main.tscn` launches in debug mode with no output errors.
+- Headless editor startup with the Goblox plugin enabled exits `0` with empty
+  stderr.
 - Headless CLI server starts with `--goblox-server` and exits with empty stderr
   when stopped after a short run.
 - Headless CLI server plus one client starts with empty stderr.
@@ -58,4 +60,3 @@ Each player label shows:
 - authority id
 
 NPC and part labels show their ids and server-owned or anchored state.
-
