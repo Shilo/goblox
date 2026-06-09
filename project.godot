@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Goblox"
+config/description="A cheeky Godot + Roblox-inspired multiplayer framework prototype.
+
+The app is an MVP Godot 4 project that explores what a “Roblox Studio-like” networking experience could feel like inside Godot: drag-and-drop networked objects, automatic player spawning, automatic replication, client-owned player movement, server-owned NPCs, and BasePart-like objects that replicate out of the box.
+
+The target user is a Godot developer who does not want to manually wire up low-level multiplayer code. They should be able to open a fresh Godot project, enable the Goblox plugin, click “Setup Goblox Scene,” drag/add Goblox objects, run a localhost server/client test, and see multiplayer behavior working automatically.
+
+This is not a full Roblox clone. It is a local Godot 4 MVP showing the basic product direction:
+- Roblox Studio-like scene hierarchy.
+- Roblox-like client-authoritative player movement.
+- Server-authoritative spawning/despawning.
+- Server-authoritative NPCs.
+- Automatically replicated BasePart-like objects.
+- Godot high-level multiplayer under the hood.
+- Minimal coding required from the Godot user."
+run/main_scene="uid://bqi0rufwtb2t4"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
