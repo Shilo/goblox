@@ -24,7 +24,7 @@ addons/goblox/
 [plugin]
 name="Goblox"
 description="Roblox-inspired multiplayer helpers for Godot."
-author="Goblox MVP"
+author="Shilo"
 version="0.1.0"
 script="goblox_plugin.gd"
 ```
